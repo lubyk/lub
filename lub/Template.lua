@@ -121,7 +121,8 @@ function private:parse(source)
 
   local eat_next_newline
   -- Find balanced {
-  for text, block in string.gmatch(source .. '{{}}', '([^{]-)(%b{})') do
+  for _text, block in string.gmatch(source .. '{{}}', '([^{]-)(%b{})') do
+    local text = _text
     if text ~= '' then
       if string.sub(text, 1, 1) == "\n" then
         if not eat_next_newline then
